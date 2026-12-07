@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Salty — Переход в канал</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    height: 100%;
+    background: #0a0a10;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    color: #fff;
+    overflow: hidden;
+    user-select: none;
+  }
+
+  .app {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    gap: 18px;
+  }
+
+  /* ===== Баннер-заставка ===== */
+  .banner {
+    width: 100%;
+    max-width: 420px;
+    padding: 28px 24px 30px;
+    background: linear-gradient(150deg, #141e2c 0%, #1d2f47 55%, #16233a 100%);
+    border: 2px solid rgba(79, 195, 255, 0.5);
+    border-radius: 26px;
+    box-shadow: 0 16px 50px rgba(0, 130, 210, 0.4),
+                inset 0 1px 0 rgba(255,255,255,0.07);
+    position: relative;
+    overflow: hidden;
+    animation: floatIn 0.6s ease;
+    text-align: center;
+  }
+  @keyframes floatIn {
+    from { opacity: 0; transform: translateY(24px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .banner::after {
+    content: '';
+    position: absolute;
+    top: -40%; left: -70%;
+    width: 55%; height: 180%;
+    background: linear-gradient(120deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.08) 50%,
+      rgba(255,255,255,0) 100%);
+    transform: rotate(20deg);
+    animation: sheen 2.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes sheen {
+    0%, 60% { left: -70%; }
+    100%   { left: 130%; }
+  }
+
+  /* Иконка по центру */
+  .icon {
+    width: 96px; height: 96px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: linear-gradient(145deg, #2aabee, #229ed9);
+    display: flex; align-items: center; justify-content: center;
+    animation: ring 1.6s ease-out infinite;
+  }
+  @keyframes ring {
+    0%   { box-shadow: 0 6px 20px rgba(42,171,238,0.5), 0 0 0 0 rgba(79,195,255,0.5); }
+    70%  { box-shadow: 0 6px 20px rgba(42,171,238,0.5), 0 0 0 18px rgba(79,195,255,0); }
+    100% { box-shadow: 0 6px 20px rgba(42,171,238,0.5), 0 0 0 0 rgba(79,195,255,0); }
+  }
+  .icon svg { width: 54px; height: 54px; fill: #fff; }
+
+  /* Название канала */
+  .label {
+    font-size: 13px;
+    color: #8fb4cc;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .link {
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: 0.3px;
+    word-break: break-all;
+    margin-bottom: 22px;
+  }
+  .link span { color: #4fc3ff; }
+
+  /* Статус перехода */
+  .status {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 16px 22px;
+    background: linear-gradient(90deg, #2aabee, #1e8fd0);
+    border-radius: 16px;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .spinner {
+    width: 18px; height: 18px;
+    border: 2.5px solid rgba(255,255,255,0.35);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .micro {
+    text-align: center;
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: #7fa3ba;
+    line-height: 1.4;
+  }
+  .micro b { color: #4fc3ff; }
+
+  .footer {
+    font-size: 12px;
+    color: #4a5f72;
+    letter-spacing: 0.5px;
+  }
+</style>
+</head>
+<body>
+
+  <div class="app">
+    <div class="banner">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+      </div>
+
+      <div class="label">Telegram-канал</div>
+      <div class="link">t.me/<span>salty9991</span></div>
+
+      <div class="status">
+        <div class="spinner"></div>
+        <span>Переходим в канал…</span>
+      </div>
+
+      <div class="micro">Подписка <b>бесплатная</b></div>
+    </div>
+
+    <div class="footer">salty9991 · Telegram Mini App</div>
+  </div>
+
+<script>
+  const tg = window.Telegram?.WebApp;
+  const CHANNEL_URL = 'https://t.me/salty9991';
+  const DELAY_MS = 900;
+
+  function goToChannel() {
+    if (tg) {
+      tg.openTelegramLink(CHANNEL_URL);
+    } else {
+      window.location.href = CHANNEL_URL;
+    }
+  }
+
+  if (tg) {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#0a0a10');
+    tg.setBackgroundColor('#0a0a10');
+    tg.disableVerticalSwipes?.();
+    tg.HapticFeedback?.notificationOccurred('success');
+
+    setTimeout(goToChannel, DELAY_MS);
+
+    document.querySelector('.banner').addEventListener('click', () => {
+      tg.HapticFeedback?.impactOccurred('medium');
+      goToChannel();
+    });
+  } else {
+    setTimeout(goToChannel, DELAY_MS);
+    document.querySelector('.banner').addEventListener('click', goToChannel);
+  }
+</script>
+</body>
+</html>
